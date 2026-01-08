@@ -7,17 +7,14 @@ export function WaterOverflowVisualizer() {
     const [glasses, setGlasses] = useState<number[][]>([]);
     const [isComputing, setIsComputing] = useState(false);
 
-    // Simulation logic matches C++ exactly
     const simulate = async () => {
         setIsComputing(true);
-        // 10 rows is enough for demo
         const R = 7;
         const state: number[][] = Array(R).fill(0).map((_, i) => Array(i + 1).fill(0));
         setGlasses(JSON.parse(JSON.stringify(state)));
 
         state[0][0] = K;
 
-        // Animate flow row by row
         for (let i = 0; i < R - 1; i++) {
             let changed = false;
             for (let j = 0; j <= i; j++) {
@@ -41,17 +38,17 @@ export function WaterOverflowVisualizer() {
     };
 
     return (
-        <div className="flex flex-col gap-6 items-center">
-            <div className="flex gap-4 items-center">
+        <div className="flex flex-col gap-6 items-center font-mono">
+            <div className="flex gap-4 items-center bg-white p-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex flex-col">
-                    <label className="text-xs text-slate-400">Water (K)</label>
+                    <label className="text-xs text-black font-bold uppercase">Water (K)</label>
                     <input
                         type="number" value={K} onChange={e => setK(Number(e.target.value))}
-                        className="w-16 bg-slate-900 border border-slate-700 rounded text-center text-white"
+                        className="w-16 bg-white border-2 border-black rounded-none text-center text-black font-bold"
                     />
                 </div>
-                <button onClick={simulate} disabled={isComputing} className="px-4 py-2 bg-indigo-600 text-white rounded-lg flex gap-2"><Play size={16} /> Pour Water</button>
-                <button onClick={reset} className="px-4 py-2 bg-slate-700 text-white rounded-lg"><RotateCcw size={16} /></button>
+                <button onClick={simulate} disabled={isComputing} className="px-4 py-2 bg-black hover:bg-zinc-800 text-white font-bold uppercase border-2 border-transparent flex gap-2"><Play size={16} /> Pour Water</button>
+                <button onClick={reset} className="px-4 py-2 bg-white hover:bg-zinc-100 border-2 border-black text-black font-bold uppercase"><RotateCcw size={16} /></button>
             </div>
 
             <div className="flex flex-col items-center gap-1 mt-4">
@@ -59,24 +56,23 @@ export function WaterOverflowVisualizer() {
                     <div key={r} className="flex gap-2">
                         {row.map((amount, c) => {
                             const fill = Math.min(amount, 1.0) * 100;
-                            const isOverflowing = amount > 1.0;
                             return (
-                                <div key={c} className="relative w-12 h-16 border-b-2 border-l border-r border-slate-500 rounded-b-lg overflow-hidden bg-slate-800/30">
+                                <div key={c} className="relative w-12 h-16 border-b-2 border-l-2 border-r-2 border-black overflow-hidden bg-white">
                                     {/* Water Level */}
                                     <motion.div
-                                        className="absolute bottom-0 left-0 right-0 bg-cyan-500/80"
+                                        className="absolute bottom-0 left-0 right-0 bg-black"
                                         initial={{ height: 0 }}
                                         animate={{ height: `${fill}%` }}
                                         transition={{ duration: 0.5 }}
                                     />
-                                    <div className="absolute inset-0 flex items-center justify-center text-[10px] text-white font-mono z-10">
+                                    <div className={`absolute inset-0 flex items-center justify-center text-[10px] font-bold z-10 ${amount > 0.5 ? 'text-white' : 'text-black'}`}>
                                         {amount.toFixed(1)}
                                     </div>
                                 </div>
                             )
                         })}
                     </div>
-                )) : <div className="text-slate-500 py-10">Click Pour to visualize pyramid</div>}
+                )) : <div className="text-zinc-500 font-bold uppercase py-10">Click Pour to visualize pyramid</div>}
             </div>
         </div>
     );

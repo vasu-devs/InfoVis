@@ -10,14 +10,60 @@ import { SumStringVisualizer } from '../visualizers/SumStringVisualizer';
 // 1. N-Queens
 const nQueensCode = `#include <bits/stdc++.h>
 using namespace std;
-// Standard Backtracking Solution provided previously...
-// ... (omitted for brevity, assume full impl)
-`;
+
+bool isSafe(int row, int col, vector<string>& board, int n) {
+    int duprow = row;
+    int dupcol = col;
+
+    // Check upper left diagonal
+    while (row >= 0 && col >= 0) {
+        if (board[row][col] == 'Q') return false;
+        row--; col--;
+    }
+
+    // Check left
+    col = dupcol; row = duprow;
+    while (col >= 0) {
+        if (board[row][col] == 'Q') return false;
+        col--;
+    }
+
+    // Check lower left diagonal
+    row = duprow; col = dupcol;
+    while (row < n && col >= 0) {
+        if (board[row][col] == 'Q') return false;
+        row++; col--;
+    }
+    return true;
+}
+
+void solve(int col, vector<string>& board, vector<vector<string>>& ans, int n) {
+    if (col == n) {
+        ans.push_back(board);
+        return;
+    }
+    for (int row = 0; row < n; row++) {
+        if (isSafe(row, col, board, n)) {
+            board[row][col] = 'Q';
+            solve(col + 1, board, ans, n);
+            board[row][col] = '.';
+        }
+    }
+}
+
+vector<vector<string>> solveNQueens(int n) {
+    vector<vector<string>> ans;
+    vector<string> board(n);
+    string s(n, '.');
+    for (int i = 0; i < n; i++) board[i] = s;
+    solve(0, board, ans, n);
+    return ans;
+}`;
 
 const nQueensNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">N-Queens Problem</h3>
-        <p className="text-slate-300">Backtracking classic. Using `isSafe` check before placing.</p>
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">N-Queens Problem</h3>
+        <p className="text-zinc-600 font-sans">Backtracking classic. Using <code className="bg-zinc-100 border border-black px-1">isSafe</code> check before placing.</p>
     </div>
 );
 
@@ -49,14 +95,14 @@ double waterOverflow(int K, int R, int C) {
 
 const waterNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Water Overflow</h3>
-        <p className="text-slate-300">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Water Overflow</h3>
+        <p className="text-zinc-600 font-sans">
             Simulates water pouring down a pyramid of glasses.
         </p>
-        <ul className="list-disc pl-5 text-slate-300">
+        <ul className="list-disc pl-5 text-zinc-600 font-sans">
             <li>Logic closely resembles <strong>Pascal's Triangle</strong>.</li>
-            <li>If a glass has `X` water, it keeps `1.0` and overflows `X-1`.</li>
-            <li>`(X-1)/2` goes to left child, `(X-1)/2` to right child.</li>
+            <li>If a glass has <code className="bg-zinc-100 border border-black px-1">X</code> water, it keeps <code className="bg-zinc-100 border border-black px-1">1.0</code> and overflows <code className="bg-zinc-100 border border-black px-1">X-1</code>.</li>
+            <li><code className="bg-zinc-100 border border-black px-1">(X-1)/2</code> goes to left child, <code className="bg-zinc-100 border border-black px-1">(X-1)/2</code> to right child.</li>
         </ul>
     </div>
 );
@@ -95,11 +141,11 @@ int nextHappy(int N) {
 
 const happyNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Happy Number</h3>
-        <p className="text-slate-300">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Happy Number</h3>
+        <p className="text-zinc-600 font-sans">
             A number is happy if the sum of squares of its digits eventually equals 1.
         </p>
-        <div className="bg-indigo-500/10 p-3 rounded">
+        <div className="bg-zinc-100 border-2 border-black p-3 font-sans text-zinc-700">
             Cycle detection is key. If the sequence enters a cycle like 4 → 16 → 37... it is NOT happy.
         </div>
     </div>
@@ -122,11 +168,11 @@ bool check(string s, int beg, int len1, int len2) {
 
 const sumStringNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Sum String</h3>
-        <p className="text-slate-300">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Sum String</h3>
+        <p className="text-zinc-600 font-sans">
             Check if a string can be split into substrings S1, S2, S3... such that S3 = S1 + S2.
         </p>
-        <p className="text-sm text-slate-400">Requires String Arithmetic (Big Integers). Solving via Recursion (Try all split points).</p>
+        <p className="text-sm text-zinc-500 font-sans">Requires String Arithmetic (Big Integers). Solving via Recursion (Try all split points).</p>
     </div>
 );
 

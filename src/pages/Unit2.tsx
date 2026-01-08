@@ -30,8 +30,8 @@ void sieveOfEratosthenes(int n) {
 
 const sieveNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Sieve of Eratosthenes</h3>
-        <ul className="list-disc pl-5 space-y-2 text-slate-300">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Sieve of Eratosthenes</h3>
+        <ul className="list-disc pl-5 space-y-2 text-zinc-600 font-sans">
             <li><strong>Time Complexity:</strong> O(N log(log N))</li>
             <li><strong>Space Complexity:</strong> O(N)</li>
             <li>Efficient for generating primes up to 10^7.</li>
@@ -39,15 +39,11 @@ const sieveNotes = (
     </div>
 );
 
-// 2. Mansi and Her Series (Hypothetical Problem Description based on typical CP patterns)
-// Usually "Mansi and series" refers to a pattern finding or prime-related series in university contest archives.
-// Assuming it's a "Next Prime" or "Prime Generating" series problem.
+// 2. Mansi and Her Series
 const mansiCode = `#include <iostream>
 using namespace std;
 
 // Problem: Find the Nth term of the series: 2, 3, 5, 7, 11... (Primes)
-// Or a specific variation. Here is Nth Prime Logic.
-
 bool isPrime(int n) {
     if (n <= 1) return false;
     for (int i = 2; i * i <= n; i++)
@@ -75,14 +71,14 @@ int main() {
 
 const mansiNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Mansi and her Series</h3>
-        <p className="text-slate-300">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Mansi and her Series</h3>
+        <p className="text-zinc-600 font-sans">
             This typically refers to a problem sequence involving prime numbers or specific number theory patterns.
             Common variations include finding the Nth prime, or primes satisfying a specific modulo condition.
         </p>
-        <div className="bg-slate-800 p-4 rounded-lg">
-            <h4 className="text-indigo-400 font-bold">Key Pattern</h4>
-            <p className="text-sm text-slate-400">Often involves pre-computing primes using Sieve and then answering queries in O(1).</p>
+        <div className="bg-zinc-100 p-4 border-2 border-black">
+            <h4 className="text-black font-bold uppercase">Key Pattern</h4>
+            <p className="text-sm text-zinc-600 font-sans">Often involves pre-computing primes using Sieve and then answering queries in O(1).</p>
         </div>
     </div>
 );
@@ -128,13 +124,13 @@ void SieveOfAtkin(int limit) {
 
 const atkinsNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Sieve of Atkin</h3>
-        <p className="text-slate-300">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Sieve of Atkin</h3>
+        <p className="text-zinc-600 font-sans">
             A modern algorithm (developed in 2003) that is theoretically optimized than Sieve of Eratosthenes.
         </p>
-        <ul className="list-disc pl-5 space-y-2 text-slate-300">
+        <ul className="list-disc pl-5 space-y-2 text-zinc-600 font-sans">
             <li><strong>Time Complexity:</strong> O(N / log log N)</li>
-            <li>Based on quadratic forms like <code className="text-pink-400">4x² + y²</code>.</li>
+            <li>Based on quadratic forms like <code className="text-black bg-zinc-200 px-1 border border-black">4x² + y²</code>.</li>
         </ul>
     </div>
 );
@@ -174,11 +170,11 @@ bool isPrimeFermat(int n, int k=3) {
 
 const fermatNotes = (
     <div className="space-y-4">
-        <h3 className="text-xl font-bold text-white">Fermat’s Primality Test</h3>
-        <p className="text-slate-300">A probabilistic test to determine whether a number is a probable prime.</p>
-        <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-lg">
-            <h4 className="text-red-400 font-bold">Carmichael Numbers</h4>
-            <p className="text-sm text-red-200/70">
+        <h3 className="text-xl font-bold text-black border-b-2 border-black inline-block uppercase">Fermat’s Primality Test</h3>
+        <p className="text-zinc-600 font-sans">A probabilistic test to determine whether a number is a probable prime.</p>
+        <div className="bg-zinc-100 border-2 border-black p-4">
+            <h4 className="text-black font-bold uppercase">Carmichael Numbers</h4>
+            <p className="text-sm text-zinc-600 font-sans">
                 Fermat's test fails for Carmichael numbers (composites that satisfy the modular condition for all 'a' coprime to n), e.g., 561.
             </p>
         </div>

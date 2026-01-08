@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, RotateCcw, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Play, RotateCcw } from 'lucide-react';
 import clsx from 'clsx';
 
 export function UnsortedSubarrayVisualizer() {
@@ -10,17 +10,11 @@ export function UnsortedSubarrayVisualizer() {
     const [message, setMessage] = useState("Ready to Find Unsorted Subarray");
     const [isComputing, setIsComputing] = useState(false);
 
-    // Logic to visualize:
-    // 1. Scan from left to find first element smaller than next.
-    // 2. Scan from right to find first element greater than prev.
-    // 3. Highlight range.
-
     const start = async () => {
         setIsComputing(true);
         const n = arr.length;
         let s = 0, e = n - 1;
 
-        // Find s
         setMessage("Scanning from Left...");
         for (s = 0; s < n - 1; s++) {
             setLeft(s);
@@ -37,7 +31,6 @@ export function UnsortedSubarrayVisualizer() {
             return;
         }
 
-        // Find e
         setMessage("Scanning from Right...");
         for (e = n - 1; e > 0; e--) {
             setRight(e);
@@ -47,9 +40,6 @@ export function UnsortedSubarrayVisualizer() {
                 break;
             }
         }
-
-        // Visual simplification: Just highlighting range [s..e] + Min/Max expansion logic would effectively range be typically slightly wider
-        // For viz, showing s and e is key.
 
         setMessage(`Unsorted Subarray is from Index ${s} to ${e}. Sorting this makes array sorted.`);
         setLeft(s);
@@ -65,13 +55,13 @@ export function UnsortedSubarrayVisualizer() {
     };
 
     return (
-        <div className="flex flex-col gap-6 items-center">
-            <div className="flex gap-4">
-                <button onClick={start} disabled={isComputing} className="px-4 py-2 bg-indigo-600 text-white rounded-lg flex gap-2"><Play size={16} /> Find Subarray</button>
-                <button onClick={reset} disabled={isComputing} className="px-4 py-2 bg-slate-700 text-white rounded-lg"><RotateCcw size={16} /></button>
+        <div className="flex flex-col gap-6 items-center font-mono">
+            <div className="flex gap-4 bg-white p-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <button onClick={start} disabled={isComputing} className="px-4 py-2 bg-black hover:bg-zinc-800 text-white font-bold uppercase flex gap-2 border-2 border-transparent"><Play size={16} /> Find Subarray</button>
+                <button onClick={reset} disabled={isComputing} className="px-4 py-2 bg-white hover:bg-zinc-100 border-2 border-black text-black font-bold uppercase"><RotateCcw size={16} /></button>
             </div>
 
-            <div className="bg-slate-900/50 p-3 rounded-lg border border-slate-700 text-slate-300 font-mono text-sm min-h-[40px] flex items-center justify-center">
+            <div className="bg-zinc-100 p-3 border-2 border-black text-black font-bold text-sm min-h-[40px] flex items-center justify-center">
                 {message}
             </div>
 
@@ -86,9 +76,9 @@ export function UnsortedSubarrayVisualizer() {
                         <motion.div
                             key={idx}
                             className={clsx(
-                                "w-10 h-10 flex items-center justify-center rounded border font-mono transition-colors",
-                                status === "unsorted" ? "bg-red-500/20 border-red-500 text-red-100" :
-                                    status === "pointer" ? "bg-indigo-500 border-indigo-400 text-white" : "bg-slate-800 border-slate-600 text-slate-400"
+                                "w-10 h-10 flex items-center justify-center border-2 font-bold transition-colors",
+                                status === "unsorted" ? "bg-zinc-300 border-black text-black" :
+                                    status === "pointer" ? "bg-black border-black text-white" : "bg-white border-black text-black"
                             )}
                             animate={{ scale: status === "pointer" ? 1.2 : 1 }}
                         >
@@ -97,7 +87,7 @@ export function UnsortedSubarrayVisualizer() {
                     );
                 })}
             </div>
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-zinc-500 font-bold uppercase">
                 Left Index: {left ?? '-'}, Right Index: {right ?? '-'}
             </div>
         </div>
